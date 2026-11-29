@@ -14,7 +14,7 @@ It runs on the Guition **JC3248W535** board:
 
 *The screen is a real screenshot from the board, playing `MANIC.TAP` with its loading stripes in the preview border.*
 
-> **Status:** working. Browsing, cover art, playback, the speaker and USB file transfer are tested on the board. Games load on a real ZX Spectrum 48K and 128K, a ZX81, an MSX, a BBC Micro, an Oric Atmos and an Amstrad CPC 464 through an LM386 line-out stage, and REM motor control works on the MSX, the BBC, the Oric and the CPC (see [Real-machine tests](#real-machine-tests)). The Commodore 64 is still to be tested.
+> **Status:** working. Browsing, cover art, playback, the speaker and USB file transfer are tested on the board. Games load on a real ZX Spectrum 48K and 128K, a ZX81, an MSX, a BBC Micro, an Oric Atmos and an Amstrad CPC 464 through an LM386 line-out stage, and on a Commodore 64 through a datasette-port adapter. REM motor control works on the MSX, the BBC, the Oric, the CPC and the C64 (see [Real-machine tests](#real-machine-tests)).
 
 ## Features
 
@@ -106,9 +106,44 @@ Instead of building the amplifier, you can use one of the cheap **LM386 amplifie
   - **Amstrad CPC 664/6128:** the DIN tape socket. The CPC 464's built-in deck needs a cassette adaptor or a modification.
   - **BBC Micro and Oric-1 / Atmos:** the 7-pin DIN cassette socket (its motor relay pins give REM). One lead works for both: ours is sold as a "BBC and Oric" tape lead.
   - **MSX:** the 8-pin DIN cassette socket (EAR in, plus the REMOTE relay pins for REM).
-  - **Commodore 64:** has no audio input, so it needs a datasette-port interface instead of this circuit.
+  - **Commodore 64:** has no audio input, so it needs the [datasette-port adapter](#commodore-64-datasette-adapter) instead of this circuit.
 - **Motor sense (optional):** the computer's REM output is a switch (a relay contact) that closes while the motor should run. Wire it between GPIO 18 and GND. The pin has a pull-up, so closed means play. Select **Auto REM** in Options. If a machine works the other way round (playback pauses when the motor should run), turn on **REM invert**: then an open contact means play.
 - **Auto REM without a cable:** with nothing on GPIO 18, Auto REM keeps playback paused. That's why the default is Force run.
+
+### Commodore 64 datasette adapter
+
+The C64 has no audio tape input: its datasette port takes digital signals. TouchDuino drives it through a small adapter that plugs into the C64's datasette port and is powered by the C64. On TouchDuino's side only a **3.5 mm stereo socket** is needed, wired to the **1.0 mm 4-pin IO header**: **tip = IO17, ring = IO18, sleeve = GND** (leave the 3.3 V wire unconnected and insulated). The adapter has been built and tested on a real C64.
+
+<img src="images/c64-interface.png" alt="C64 datasette adapter schematic: IO17 through R1 1 kΩ into a 74HCT125 buffer to READ (D-4); the C64's MOTOR line (C-3) through R2 1.5 kΩ into a PC817 optocoupler whose transistor pulls IO18 to ground; SENSE (F-6) linked to GND (A-1); a power LED with R3 1 kΩ; everything powered from the C64's +5 V (B-2)" width="760">
+
+| Part | Value | Job |
+| --- | --- | --- |
+| U1 | 74HCT125 (one gate used) | Buffers IO17's 3.3 V signal to a 5 V READ signal for the C64 |
+| U2 | PC817 optocoupler | The C64's MOTOR line pulls IO18 low = play (REM) |
+| R1 | 1 kΩ | Protects U1's input when the C64 is off, or if the lead goes into the audio jack |
+| R2 | 1.5 kΩ | Current for the PC817's LED from the 6-9 V MOTOR line |
+| R3 + LED | 1 kΩ + 3 mm LED (470 Ω for a blue or white LED) | Power LED: shows the adapter is powered, and marks the top |
+| C1 | 100 nF | Decouples U1's supply |
+| D1 | 1N4148 | Protects the PC817's LED from reverse voltage |
+| Connector | 12-way 0.156" (3.96 mm) card-edge socket | The C64 datasette port |
+
+| C64 pin | Signal | Adapter |
+| --- | --- | --- |
+| A-1 | GND | GND, and the stereo lead's sleeve |
+| B-2 | +5 V | powers U1 and the LED |
+| C-3 | MOTOR | R2 into the PC817 |
+| D-4 | READ | U1's output |
+| E-5 | WRITE | not connected |
+| F-6 | SENSE | linked to A-1 (GND), so the C64 sees PLAY pressed |
+
+<img src="images/c64-stripboard.png" alt="Stripboard layout for the C64 adapter on a 9-strip by 24-hole board, with the track cuts, wire links and off-board wires marked" width="760">
+
+The stripboard layout fits a **9-strip x 24-hole** board. `tools/draw_c64_stripboard.py` draws it and checks that its cuts and links join exactly the schematic's nets.
+
+- **The plug must only fit one way round.** Upside down reverses the pins and puts the C64's 6-9 V motor supply on U1's output. Key the connector, or put it in an enclosure that only fits one way. Plug and unplug with the C64 switched off.
+- **Never plug the C64 lead into the LM386 audio jack**, and connect one computer at a time: both headers carry the same IO17 and IO18.
+- **Before fitting the chips,** check with a meter that +5 V is not shorted to GND, and that MOTOR is not joined to READ or GND.
+- **Use Auto REM** (REM invert off): see the C64 notes under [Real-machine tests](#real-machine-tests).
 
 ## Real-machine tests
 
@@ -162,12 +197,26 @@ Oric files go in a folder named `Oric` (or `Atmos`) for the Oric badge. Oric `.t
 | Amstrad Diagnostics | CDT, 7 blocks | Loads and runs |
 | Auf Wiedersehen Monty | CDT, custom loader, one 64 KB block at a faster speed | Loads. REM pauses and resumes between blocks |
 
-**Not tested yet:** Commodore 64 (it needs a datasette-port adapter).
+**Commodore 64** (datasette-port adapter, `LOAD`)
+
+| Game | File | Result |
+| --- | --- | --- |
+| Ghostbusters | C64 TAP, Activision turbo loader | Loads (speech, music and the bouncing-ball song). REM follows the C64's motor, including its waits after `FOUND` |
+| Green Beret | C64 TAP, loading picture and music while it loads | Loads. The C64 stops the motor at 99%, when its loader has everything |
+| Daley Thompson's Decathlon | C64 TAP | Loads: `LOAD`, then `RUN` at `READY.` |
+| OutRun | C64 TAP, multi-load | Loads: `LOAD`, then `RUN`. REM follows each stage of the loader |
+| Bruce Lee | C64 TAP (1998 dump) | `?LOAD ERROR` on the first program. TouchDuino sent every pulse correctly; the file has no repeat copy of that program |
+| Delta | C64 TAP (1998 dump) | Loading picture and Rob Hubbard music, then freezes at the end of the file. Every pulse sent correctly; the file may be cut short (try it in an emulator) |
+
+A self-check compares every pulse TouchDuino sends with the `.tap` file and logs the result (`c64check ... -> OK`), so a failed load can be pinned on the file, the lead or TouchDuino.
+
+The C64 loads through the [datasette-port adapter](#commodore-64-datasette-adapter).
 
 Machine notes:
 - **MSX:** start at Baud **2400** (or 1200). Faster settings may give "Device I/O error". Some multi-load games say "stop the tape" while leaving the motor on: press ❚❚, not ■, so the tape stays at the next level.
 - **BBC Micro:** UEF files always play at 1200 baud, whatever the Baud setting. Downloaded UEFs can be copied straight to the card.
 - **Amstrad CPC:** use `RUN""` (CTRL + small ENTER), not `LOAD""`. `LOAD""` stops with "Memory full" after the first header on machine-code tapes that load low in memory, even on a healthy machine.
+- **Commodore 64:** turn **Auto REM on**. The adapter links SENSE to ground, so the C64 thinks PLAY is pressed and runs the motor at the READY prompt (the header shows REM ▶). Type `LOAD`, press RETURN, then ▶. After `FOUND` the C64 stops the motor and waits about 8 seconds (or press C=): TouchDuino must pause there, or the program goes past while the C64 is not listening and the screen stays blue. While it loads, the screen blanks to the border colour, as with a real datasette. Some tapes stop at `READY.` after the first program: type `RUN` and the game's loader starts the motor again. TouchDuino shows REM ❚❚ at `READY.` after a load; that is normal.
 - **Oric:** an Oric file has a single short header at the very start, so the tape must start after `CLOAD""`, not before. With **Auto REM** on, press ▶ first: TouchDuino waits at REM ❚❚ until `CLOAD""` switches the motor on. Without REM, type `CLOAD""` and then press ▶. `Loading ..  C` on the top line means it found the header (C = code, B = BASIC; the name can be blank). Oric tapes always play at standard speed, whatever the Baud setting.
 
 **Self-check:** while a tape plays, TouchDuino decodes its own output the way the Spectrum ROM does. For each standard-speed block, the serial log shows a line like
