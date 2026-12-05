@@ -139,7 +139,7 @@ The C64 has no audio tape input: its datasette port takes digital signals. Touch
 
 <img src="images/c64-stripboard.png" alt="Stripboard layout for the C64 adapter on a 9-strip by 24-hole board, with the track cuts, wire links and off-board wires marked" width="760">
 
-The stripboard layout fits a **9-strip x 24-hole** board, with the jack socket at the left-hand end and the four wires to the edge connector (READ, GND, MOTOR, +5 V) on the right. The resistors and the diode lie flat with 2 holes between their legs. U1's unused output pin 8 is tied to GND by strip 8 (it is held low anyway). `tools/draw_c64_stripboard.py` draws it and checks that its cuts and links join exactly the schematic's nets.
+The stripboard layout fits a **9-strip x 24-hole** board, with the jack socket at the left-hand end and the four wires to the edge connector (READ, GND, MOTOR, +5 V) on the right. The resistors and the diode lie flat with 2 holes between their legs. U1's unused output pin 8 is tied to GND by strip 8 (it is held low anyway). `tools/draw_c64_stripboard.py` draws it and checks that its cuts and links join exactly the schematic's nets. This layout has been built and tested: Ghostbusters loads through it, with REM, exactly as it did through the first version of the board.
 
 - **The plug must only fit one way round.** Upside down reverses the pins and puts the C64's 6-9 V motor supply on U1's output. Key the connector, or put it in an enclosure that only fits one way. Plug and unplug with the C64 switched off.
 - **Never plug the C64 lead into the LM386 audio jack**, and connect one computer at a time: both headers carry the same IO17 and IO18.
