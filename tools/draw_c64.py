@@ -122,12 +122,15 @@ text(240, 590, "label it \u201cC64\u201d", 11, False, RED, "mm")
 # stereo lead
 for y in (TIPY, RINGY, SLY):
     line((280, y), (360, y), fill=(150, 40, 150), w=3 * S)
-text(320, 104, "stereo lead", 11, True, (150, 40, 150), "mm")
+text(320, 104, "stereo lead,", 11, True, (150, 40, 150), "mm")
+text(320, 118, "plug each end", 11, True, (150, 40, 150), "mm")
+for y in (TIPY, RINGY, SLY):            # the adapter's own 3.5 mm socket
+    d.rectangle([(354) * S, (y - 7) * S, (366) * S, (y + 7) * S], fill=(230, 200, 90), outline=INK, width=1 * S)
 
 # ---- adapter board ------------------------------------------------------------------
 AX1, AX2, AY1, AY2 = 360, 960, 90, 620
 dashed_box(AX1, AY1, AX2, AY2)
-text(AX1 + 10, AY1 + 8, "Adapter board, at the C64 end (powered by the C64's +5 V)", 12, True, GREY)
+text(AX1 + 10, AY1 + 8, "Adapter board, at the C64 end (powered by the C64's +5 V), with its own 3.5 mm socket", 12, True, GREY)
 
 # +5 V rail from the edge connector B-2
 V5Y = 130
@@ -164,8 +167,9 @@ gnd(720, 164)
 line((540, U1y2), (540, 276))
 text(546, U1y2 + 4, "1OE (1)", 10, False, GREY)
 gnd(540, 276)
-text(570, 292, "pin 7 \u2192 GND; unused gates:", 10, False, GREY)
-text(570, 306, "pins 4, 5, 9, 10, 12, 13 \u2192 GND", 10, False, GREY)
+text(570, 292, "pin 7 \u2192 GND; unused gates: pins 4, 5,", 10, False, GREY)
+text(570, 306, "9, 10, 12, 13 \u2192 GND; pin 8 (output,", 10, False, GREY)
+text(570, 320, "held low) \u2192 GND; pins 6, 11 n/c", 10, False, GREY)
 
 # ---- PC817 ---------------------------------------------------------------------------
 Ox1, Ox2, Oy1, Oy2 = 560, 740, 360, 470
@@ -253,7 +257,7 @@ text(EX + 96, 158, "check yours", 10, False, GREY)
 
 # ---- notes -------------------------------------------------------------------------------
 notes = [
-    "TouchDuino only needs a 3.5 mm stereo socket: tip IO17, ring IO18, sleeve GND (3.3 V logic). Everything C64-specific is on the adapter.",
+    "TouchDuino and the adapter each have a 3.5 mm stereo socket (tip IO17, ring IO18, sleeve GND, 3.3 V logic), joined by a plain stereo lead. Everything C64-specific is on the adapter.",
     "READ: the 74HCT125 runs from the C64's +5 V and accepts IO17's 3.3 V signal. R1 limits the current if the C64 is off, or if the lead goes into the audio jack.",
     "MOTOR: the C64 puts out about 6-9 V to run the motor. The PC817 then pulls IO18 low = play (Auto REM on, REM invert off). IO18's own pull-up does the rest.",
     "SENSE linked to GND tells the C64 that PLAY is pressed. Plug the lead in with the tape stopped (a stereo plug shorts its contacts as it goes in).",
