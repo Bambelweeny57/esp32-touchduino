@@ -206,6 +206,8 @@ Oric files go in a folder named `Oric` (or `Atmos`) for the Oric badge. Oric `.t
 | Green Beret | C64 TAP, loading picture and music while it loads | Loads. The C64 stops the motor at 99%, when its loader has everything |
 | Daley Thompson's Decathlon | C64 TAP | Loads: `LOAD`, then `RUN` at `READY.` |
 | OutRun | C64 TAP, multi-load | Loads: `LOAD`, then `RUN`. REM follows each stage of the loader |
+| Arkanoid | C64 TAP, Imagine loader with loading screen and music | Loads. At the end the loading screen stays up with no prompt: press a key, the C64 turns the motor back on for the last bytes and the game starts |
+| Cybernoid II | C64 TAP, fast loader with loading screen and music | Loads straight into the title screen and music |
 | Bruce Lee | C64 TAP (1998 dump) | `?LOAD ERROR` on the first program. TouchDuino sent every pulse correctly; the file has no repeat copy of that program |
 | Delta | C64 TAP (1998 dump) | Loading picture and Rob Hubbard music, then freezes at the end of the file. Every pulse sent correctly; the file may be cut short (try it in an emulator) |
 
