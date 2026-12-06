@@ -117,7 +117,7 @@ for the Guition JC3248W535 board. The hardware/architecture spec is in [Touchdui
 
 ## Real-machine testing (overview)
 - Machines: ZX Spectrum 48K + 128K, MSX (Just for Fun MSX1), BBC Model B (with a PiTube 6502 co-processor), **ZX81** (cherry-key self-build) and **Oric Atmos** (self-build) all **load and are in the README tables**; REM verified on the MSX, BBC and Oric. The **Amstrad CPC 464** and the **Commodore 64** (datasette adapter) load too, with REM.
-- Line out: LM386 at gain 20 (circuit or module), volume about mid, PC USB power. Note per machine: loads / fails partway / never starts, and the file used. The README's "Real-machine tests" section is the user-facing record: keep it in step with the notes below.
+- Line out: LM386 at gain 20 (circuit or module), volume about mid, PC USB power. Note per machine: loads / fails partway / never starts, and the file used. The user-facing record is `docs/real-machine-tests.md` (full tables, machine notes, self-check) plus the summary table in the README's "Real-machine tests" section: keep both in step with the notes below. Circuit docs live in `docs/line-out.md` and `docs/c64-adapter.md` (README keeps a short summary + link for each).
 - Also verified on the board: speaker, live border, card swap, browse lock, End of tape, long-gap shortening (matches an Android player; MaxDuino on a TZXduino plays the full 35 s gap), USB file transfer, screen rotation.
 
 ## Real Spectrum tests (2026-11-16)
