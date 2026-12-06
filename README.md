@@ -146,6 +146,15 @@ The stripboard layout fits a **9-strip x 24-hole** board, with the jack socket a
 - **Before fitting the chips,** check with a meter that +5 V is not shorted to GND, and that MOTOR is not joined to READ or GND.
 - **Use Auto REM** (REM invert off): see the C64 notes under [Real-machine tests](#real-machine-tests).
 
+#### Enclosure
+
+A 3D-printable enclosure for the stripboard is in [case/c64-adapter/](case/c64-adapter/): `c64-adapter-bottom.stl` and `c64-adapter-top.stl`. It has been printed, built and tested on a real C64 (Cybernoid II loads through it).
+
+- **Shape:** a T-shaped clamshell, split at the top of the stripboard. The wide front part goes into the cut-out in the back of the C64 and carries the edge connector. The connector is bolted to the case's front wall through its two ears, and lips with small hooks hold the top and bottom of its middle part. Behind that, the stripboard sits on ribs and the lid's corner tabs hold it down. The jack socket comes out of the far end and the LED shows through a hole in the lid.
+- **Parts:** 2 x M3 x 10-12 screws and nuts for the connector's ears (the nuts sit in hex recesses in the back of the front wall). 4 x M3 x 14 pan-head screws and nuts to close the case (the heads sit in counterbores in the lid, the nuts in hex pockets underneath). A 3 mm LED (a flat-top LED sits neatly in the hole). Optional rubber feet: the underside sits about 4.6 mm above the desk when plugged in, so feet of about that height keep it level.
+- **Printing** (PLA, 0.4 mm nozzle, 0.2 mm layers, tested on an Anycubic Kobra S1): print the bottom half as it is, flat side down. Flip the lid onto its roof and add support only under the front part that stands above the board section.
+- **Changing it:** the STLs are made by `tools/c64_case.py`, a FreeCAD 1.0 script (`freecadcmd tools/c64_case.py`) that also writes a FreeCAD model, a STEP file and two small fit-test pieces of the front end. The measurements and clearances are at the top of the script (0.35 mm around fitted parts, 0.5 mm to the C64's cut-out).
+
 ## Real-machine tests
 
 Loaded through an LM386 stage (the circuit above, or a ready-made module at gain 20) with the volume at about the middle, board on PC USB power.
