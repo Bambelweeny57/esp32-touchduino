@@ -66,6 +66,8 @@ GPIO 17 and 18 are on both 4-pin IO connectors, 1.25 mm and 1.0 mm (GND, 3.3V, I
 
 ### Case
 
+<img src="images/touchduino-front.jpg" alt="TouchDuino in its printed case, showing the file browser with the Auf Wiedersehen Monty loading screen" width="420"> <img src="images/touchduino-back.jpg" alt="Back of the case: preset hole, speaker grille, and the Audio, REM and C64 jacks along the bottom" width="420">
+
 A 3D-printable case is in [case/](case/) (`Case_JC3248W535C.3mf` and `.stl`). The board sits in it turned 180 degrees, so the firmware draws the screen that way round (`APP_DISPLAY_ROTATION` = `LV_DISP_ROT_270` in `src/main.c`). For a bare board with the USB port on the other side, set it back to `LV_DISP_ROT_90`.
 
 `Case_JC3248W535C-io.stl` is the same case with the tape connections built into the back panel. It prints lying on that panel.
