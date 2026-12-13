@@ -68,6 +68,16 @@ GPIO 17 and 18 are on both 4-pin IO connectors, 1.25 mm and 1.0 mm (GND, 3.3V, I
 
 A 3D-printable case is in [case/](case/) (`Case_JC3248W535C.3mf` and `.stl`). The board sits in it turned 180 degrees, so the firmware draws the screen that way round (`APP_DISPLAY_ROTATION` = `LV_DISP_ROT_270` in `src/main.c`). For a bare board with the USB port on the other side, set it back to `LV_DISP_ROT_90`.
 
+`Case_JC3248W535C-io.stl` is the same case with the tape connections built into the back panel. It prints lying on that panel.
+
+- **Jacks:** three panel jacks in a row along the bottom. Seen from behind, left to right: Audio 3.5 mm (next to the amp), REM 2.5 mm, and C64 3.5 mm (by the USB).
+  - Each jack pushes into a pocket with snap lips. The 3.5 mm jacks are also held by their nuts, which sit in recesses on the outside.
+  - The REM jack lies on its side. Its tag and wire come out through a slot in the pocket wall.
+- **Speaker grille:** a grille in the round recess, with three curved walls inside. The 28 mm speaker clicks in under their lips; add a dab of hot glue as well.
+- **Amp:** the LM386 module is taped to the back of the display, parts facing the panel, with the preset pot at the top. An 8 mm hole in the panel lets a plastic trimming tool reach the pot.
+
+`Case_JC3248W535C-io-fit-test.stl` is just the back panel with these parts on it, for a quick test print. Both files are made from the original case by [tools/touchduino_case.py](tools/touchduino_case.py) (FreeCAD 1.0: `freecadcmd.exe tools/touchduino_case.py`). All the sizes are settings at the top of the script.
+
 ### Wiring the tape output
 
 GPIO 17 on its own is too quiet for a real Spectrum, so a small **LM386 amplifier** (gain 20) goes between the pin and the computer's tape input. Build the circuit, or use a cheap ready-made LM386 module with one part removed. **[docs/line-out.md](docs/line-out.md)** has the circuit, the parts, the module, the lead for each machine and the REM (motor) wiring.
