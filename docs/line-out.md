@@ -24,9 +24,10 @@ GPIO 17 on its own is too quiet for a real Spectrum: the loading tones were bare
 
 ## Easier option: a ready-made LM386 module
 
-Instead of building the amplifier, you can use one of the cheap **LM386 amplifier module** boards sold for small speakers. They have the LM386, its capacitors and a volume pot on a small PCB.
+Instead of building the amplifier, you can use one of the cheap **LM386 amplifier module** boards sold for small speakers. They have the LM386, its capacitors and a volume pot on a small PCB. The ones used for TouchDuino are [these LM386 modules from Amazon UK](https://www.amazon.co.uk/dp/B09GM3KZHS) (any similar board should do).
 
-- **Set the gain to 20:** most modules ship at gain 200, set by a part between pins 1 and 8 of the chip (marked R1 on the board tested). Remove it to leave pins 1 and 8 open, which gives gain 20 as in the circuit above. At 200 the signal is far too loud.
+- **Set the gain to 20:** most modules ship at gain 200, set by capacitor C1 and a 0 Ω link (marked R1) in series between pins 1 and 8 of the chip. Remove the 0 Ω link R1 to leave pins 1 and 8 open, which gives gain 20 as in the circuit above (C1 can stay: with R1 gone it does nothing). At 200 the signal is far too loud.
+- **Connectors:** the pin header and the screw terminals can be removed so the wires solder straight to the pads. That makes the board thin enough to tape to the back of the display inside the case (see [Case](../README.md#case)).
 - **Wiring:** module **VCC** to +5 V (VIN on the UART connector), **GND** to GND, the module **input** straight to IO17 (no filter needed in front), and the module **output** to the jack tip, with its ground to the sleeve.
 - **Volume:** the module's own pot replaces VR1. The middle of its travel loaded every test game.
 - Tested on a ZX Spectrum 48K (Manic Miner, Decathlon) and 128K (D.N.A. Warrior, Auf Wiedersehen Monty, Marauder).
